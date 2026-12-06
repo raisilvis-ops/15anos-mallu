@@ -2056,6 +2056,19 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             document.getElementById('rsvpSuccessBody').classList.add('flex');
 
             showToast('Presença confirmada com sucesso!');
+                // Envia automaticamente para a planilha privada do Google Sheets
+        const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbzDHoSJrp_UIIVOsSwSij5AuTjXUVBRmZKb372q5SV-YRy8WnfWdHZOoFgRixdYJmdXmQ/exec';
+        if (GOOGLE_SHEET_URL.startsWith('https://')) {
+            fetch(GOOGLE_SHEET_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    convidados: currentSubmission.map(p => ({ nome: p.name, tipo: p.label })),
+                    recado: notes || ''
+                })
+            }).catch(err => console.error('Erro ao gravar na planilha:', err));
+        }
 
             // 4. Se houver número de WhatsApp configurado, abre automaticamente
             const cleanPhone = (settings.rsvpTarget || '').replace(/\D/g, '');
