@@ -1181,9 +1181,9 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             </div>
 
             <!-- ============================================================== -->
-            <!-- CAMADA DOS 3 HOTSPOTS CLICÁVEIS ALINHADOS SOBRE A BASE         -->
+            <!-- CAMADA DOS 4 HOTSPOTS CLICÁVEIS ALINHADOS SOBRE A BASE         -->
             <!-- ============================================================== -->
-            <div id="hotspotsOverlay" style="bottom: 10%; height: 18%;" class="absolute inset-x-[4.5%] z-20 grid grid-cols-3 gap-[2.8%]">
+            <div id="hotspotsOverlay" style="bottom: 10%; height: 18%;" class="absolute inset-x-[4.5%] z-20 grid grid-cols-4 gap-[2.8%]">
                 
                 <!-- Hotspot 1: Rota para a Festa -->
                 <button type="button" onclick="handleAction('route')" aria-label="Rota para a Festa" title="Abrir rota no Google Maps" class="hotspot-btn w-full h-full cursor-pointer flex items-end justify-center pb-1">
@@ -1198,7 +1198,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                 <!-- Hotspot 3: Sugestões de Presentes -->
                 <button type="button" onclick="handleAction('gifts')" aria-label="Sugestões de Presentes" title="Ver Sugestões de Presentes" class="hotspot-btn w-full h-full cursor-pointer flex items-end justify-center pb-1">
                     <span class="calibration-label hidden px-1.5 py-0.5 rounded bg-navy-950/90 text-[9px] text-gold-200 font-semibold">3. Presentes</span>
-                </button>
+                </button >
+                    <!-- Hotspot 4: Dress Code -->
+<button type="button" onclick="openModal('dressCodeModal')" aria-label="Dress Code" title="Ver Dress Code" class="hotspot-btn w-full h-full cursor-pointer rounded-md focus:outline-none">
+    <span class="calibration-label hidden px-1.5 py-0.5 rounded bg-navy-950/90 text-[9px] text-gold-200 font-semibold">4. Dress Code</span>
+</button>
             </div>
         </section>
 
@@ -2326,4 +2330,65 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         }
     </script>
 
+<!-- ============================================================ -->
+<!-- MODAL: DRESS CODE (ESPORTE FINO — SEM TONS DE AZUL)          -->
+<!-- ============================================================ -->
+<div id="dressCodeModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="relative w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl border border-[#d4af37]/50 bg-[#0b162a] p-6 text-center shadow-2xl">
+        
+        <!-- Botão Fechar -->
+        <button type="button" onclick="closeModal('dressCodeModal')"
+            class="absolute top-3 right-3 w-8 h-8 rounded-full border border-[#d4af37]/40 bg-[#101f3b] text-[#f3e5ab] flex items-center justify-center hover:bg-[#1a2f55] transition cursor-pointer">
+            ✕
+        </button>
+
+        <!-- Selo / Ícone -->
+        <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-gradient-to-br from-[#f3e5ab] via-[#d4af37] to-[#9b7a1f] flex items-center justify-center text-[#0b162a] shadow-lg">
+            <i class="fa-solid fa-shirt text-lg"></i>
+        </div>
+
+        <h2 class="text-xl font-serif tracking-widest text-[#f3e5ab] uppercase">Dress Code</h2>
+        <p class="text-sm italic text-[#d4af37] mt-1 mb-4">Traje: Esporte Fino</p>
+
+        <!-- Aviso Exclusivo: Sem Tons de Azul -->
+        <div class="rounded-xl border border-[#d4af37]/60 bg-[#142544] p-4 mb-4">
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#f3e5ab] mb-1">
+                ⚠️ Aviso Importante
+            </p>
+            <p class="text-sm text-gray-200 leading-relaxed">
+                Pedimos gentilmente que <strong class="text-[#f3e5ab]">nenhum tom de azul</strong> seja utilizado (azul-marinho, royal, bebê, turquesa, petróleo, etc.), pois esta cor é <strong class="text-[#f3e5ab]">exclusiva da aniversariante</strong>.
+            </p>
+        </div>
+
+        <!-- Sugestões de Vestes -->
+        <div class="space-y-3 text-left text-sm text-gray-200">
+            <div class="rounded-xl border border-white/10 bg-white/5 p-3.5">
+                <p class="font-semibold text-[#f3e5ab] mb-1">👗 Para Elas</p>
+                <p class="text-xs text-gray-300 leading-relaxed">
+                    Vestidos curtos, midi ou longos, macacões elegantes ou conjuntos de alfaiataria. Nos pés: sandálias, scarpins ou salto bloco confortável para aproveitar a festa.
+                </p>
+            </div>
+
+            <div class="rounded-xl border border-white/10 bg-white/5 p-3.5">
+                <p class="font-semibold text-[#f3e5ab] mb-1">👔 Para Eles</p>
+                <p class="text-xs text-gray-300 leading-relaxed">
+                    Calça social, sarja ou chino com camisa social (ou polo elegante) e blazer opcional. Nos pés: sapato social, mocassim ou sapatênis sofisticado.
+                </p>
+            </div>
+
+            <div class="rounded-xl border border-white/10 bg-white/5 p-3.5">
+                <p class="font-semibold text-[#f3e5ab] mb-1">✨ Cores Liberadas</p>
+                <p class="text-xs text-gray-300 leading-relaxed">
+                    Preto, dourado, champanhe, bege, nude, rosé, verde, vinho, marsala, terracota, lavanda, cinza e outras cores fora da paleta do azul.
+                </p>
+            </div>
+        </div>
+
+        <!-- Botão Voltar -->
+        <button type="button" onclick="closeModal('dressCodeModal')"
+            class="mt-5 w-full py-2.5 rounded-xl bg-gradient-to-r from-[#d4af37] to-[#f3e5ab] text-[#0b162a] font-semibold text-sm tracking-wide uppercase hover:opacity-90 transition cursor-pointer">
+            Entendi, voltar ao convite
+        </button>
+    </div>
+</div>
 </body></html>
